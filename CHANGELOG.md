@@ -1,3 +1,43 @@
+## [3.1.0](https://github.com/Protelis/ProtelisDoc/compare/3.0.155...3.1.0) (2026-12-31)
+
+### Dependency updates
+
+* **api-deps:** update kotlin to 2.5.0 ([#1266](https://github.com/Protelis/ProtelisDoc/issues/1266)) ([d890b24](https://github.com/Protelis/ProtelisDoc/commit/d890b243b0b82445ed5a367af4d67887e3429e15))
+* **core-deps:** update gradle to v9.9.4 ([#1234](https://github.com/Protelis/ProtelisDoc/issues/1234)) ([8fe9164](https://github.com/Protelis/ProtelisDoc/commit/8fe91643a3ef5a082b147f3ea49a082a4da7b9d4))
+* **core-deps:** update plugin kotlin-qa to v1.11.5 ([#1246](https://github.com/Protelis/ProtelisDoc/issues/1246)) ([c75d619](https://github.com/Protelis/ProtelisDoc/commit/c75d619cffafa3aa27be3e97d8ef5a53a474d1c4))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.168 ([#1235](https://github.com/Protelis/ProtelisDoc/issues/1235)) ([645b7c6](https://github.com/Protelis/ProtelisDoc/commit/645b7c6fc5101d89c2fd72c98d4f3eb3ab223b90))
+* **deps:** update node.js to 26.14 ([#1240](https://github.com/Protelis/ProtelisDoc/issues/1240)) ([266a04e](https://github.com/Protelis/ProtelisDoc/commit/266a04eaabd54c975c3c5ce86c2401e0f758d7af))
+* **deps:** update node.js to 26.15 ([#1241](https://github.com/Protelis/ProtelisDoc/issues/1241)) ([bce9a9a](https://github.com/Protelis/ProtelisDoc/commit/bce9a9a33fece512394a45e7b8a1cd425c08d11a))
+* **deps:** update plugin com.gradle.develocity to v4.6.2 ([#1236](https://github.com/Protelis/ProtelisDoc/issues/1236)) ([c040a7b](https://github.com/Protelis/ProtelisDoc/commit/c040a7b0212fac9c14d25c0a6034857ee208daf1))
+* **deps:** update plugin multijvmtesting to v4.5.16 ([#1237](https://github.com/Protelis/ProtelisDoc/issues/1237)) ([f3e80a2](https://github.com/Protelis/ProtelisDoc/commit/f3e80a2160da3ae91d9ae28ade79d1d5e7c4e6d6))
+* **deps:** update plugin publishoncentral to v9.4.0 ([#1242](https://github.com/Protelis/ProtelisDoc/issues/1242)) ([0977371](https://github.com/Protelis/ProtelisDoc/commit/0977371a285a6a0ca877122d98033d16cf8e5fe6))
+
+### Bug Fixes
+
+* **release:** reformat tags to comply with the recent Gradle rules ([#1263](https://github.com/Protelis/ProtelisDoc/issues/1263)) ([97726f8](https://github.com/Protelis/ProtelisDoc/commit/97726f8eeaee996eb488157d7a1f4a3037ed8165))
+
+### Build and continuous integration
+
+* **deps:** update actions/setup-node action to v7.2.0 ([#1243](https://github.com/Protelis/ProtelisDoc/issues/1243)) ([40a6e1a](https://github.com/Protelis/ProtelisDoc/commit/40a6e1af7faef0c65be66b422b6092c359f5c39c))
+* **deps:** update danysk/build-check-deploy-gradle-action action to v4.0.54 ([#1239](https://github.com/Protelis/ProtelisDoc/issues/1239)) ([830d87c](https://github.com/Protelis/ProtelisDoc/commit/830d87cde3c98a33bdcafa1d7cba53b83f771891))
+* **deps:** update danysk/build-check-deploy-gradle-action action to v4.1.0 ([#1244](https://github.com/Protelis/ProtelisDoc/issues/1244)) ([4822867](https://github.com/Protelis/ProtelisDoc/commit/48228675219ed572010dcc21e4462d2e8e3eb7b9))
+* enable parallel sync for Gradle 9.4+ ([#1252](https://github.com/Protelis/ProtelisDoc/issues/1252)) ([4a6ac77](https://github.com/Protelis/ProtelisDoc/commit/4a6ac775427269db8632346ef193f2235c1606f2))
+* run lightweight jobs on ubuntu-slim ([#1261](https://github.com/Protelis/ProtelisDoc/issues/1261)) ([dd670e9](https://github.com/Protelis/ProtelisDoc/commit/dd670e9987c2fbe825f758dcdbfb2df7c38b91ec))
+* run macOS jobs only on master ([#1264](https://github.com/Protelis/ProtelisDoc/issues/1264)) ([4999d17](https://github.com/Protelis/ProtelisDoc/commit/4999d178ec9e7719d4d2ac5c7eec331dd94d4835))
+* verify that every job succeeded or was skipped ([#1262](https://github.com/Protelis/ProtelisDoc/issues/1262)) ([c024345](https://github.com/Protelis/ProtelisDoc/commit/c024345fecc742bd8040d97eb8ae141845812975))
+
+### General maintenance
+
+* **config:** migrate config renovate.json ([#1257](https://github.com/Protelis/ProtelisDoc/issues/1257)) ([edc2508](https://github.com/Protelis/ProtelisDoc/commit/edc25084dc66fba0cc001b6bfd346797863ba022))
+
+### Style improvements
+
+* drop unused import ([#1256](https://github.com/Protelis/ProtelisDoc/issues/1256)) ([f25ffa2](https://github.com/Protelis/ProtelisDoc/commit/f25ffa29b5d704c6ea09e7e79b135b8d5a666f82))
+* prefer `emptyList()` and `emptySet()` over `listOf()` and `setOf()` ([#1253](https://github.com/Protelis/ProtelisDoc/issues/1253)) ([1863dc7](https://github.com/Protelis/ProtelisDoc/commit/1863dc766e5a9af18f0b44c3bfa51a3610ed4f76))
+* reformat function call parameters ([#1265](https://github.com/Protelis/ProtelisDoc/issues/1265)) ([cb968a9](https://github.com/Protelis/ProtelisDoc/commit/cb968a927a54e781e2aad72fd4474ecc763f00db))
+* rename `pitem` to `protelisItem` ([#1260](https://github.com/Protelis/ProtelisDoc/issues/1260)) ([f46cdff](https://github.com/Protelis/ProtelisDoc/commit/f46cdff72e5b417580fdfe931f5425059190db05))
+* replace string with escapes with raw string ([#1255](https://github.com/Protelis/ProtelisDoc/issues/1255)) ([ae2bc8c](https://github.com/Protelis/ProtelisDoc/commit/ae2bc8c7ca78ad8c1028e2f31b0f43fc6f6766f4))
+
 ## [3.0.155](https://github.com/Protelis/ProtelisDoc/compare/3.0.154...3.0.155) (2026-11-27)
 
 ### Dependency updates
