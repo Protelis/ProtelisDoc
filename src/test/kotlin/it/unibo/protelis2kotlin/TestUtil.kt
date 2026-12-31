@@ -47,7 +47,7 @@ internal object TestUtil {
         File(projectRoot(), "settings.gradle.kts")
             .readText()
             .replace(
-                Regex("^\\s*rootProject\\s*\\.\\s*name.*$", RegexOption.MULTILINE),
+                Regex("""^\s*rootProject\s*\.\s*name.*$""", RegexOption.MULTILINE),
                 "rootProject.name = \"protelisdoc-test\"",
             ).replace("createHooks()", "")
     }
