@@ -184,23 +184,15 @@ private fun parseDoc(doc: String): ProtelisFunDoc {
  * @return [ProtelisFun]
  */
 private fun parseProtelisFunction(fline: String): ProtelisFun = ProtelisFun(
-    name =
-    checkNotNull("""def\s+(\w+)\s*\(""".toRegex().find(fline)?.groupValues?.get(1)) {
+    name = checkNotNull("""def\s+(\w+)\s*\(""".toRegex().find(fline)?.groupValues?.get(1)) {
         "Cannot parse function name in: $fline"
     },
-    parameters =
-    """\(([^)]*)\)"""
-        .toRegex()
-        .find(fline)
-        ?.groupValues
-        ?.get(1)
-        ?.split(",")
+    parameters = """\(([^)]*)\)""".toRegex().find(fline)?.groupValues?.get(1)?.split(",")
         ?.filter { it.isNotEmpty() }
         ?.map {
             // if (!"""\w""".toRegex().matches(it)) throw IllegalStateException("Bad argument name: $it")
             ProtelisFunArg(it.trim(), "")
-        }?.toList()
-        ?: error("Cannot parse arglist in: $fline"),
+        }?.toList() ?: error("Cannot parse arglist in: $fline"),
     public = "(public\\s+def)".toRegex().find(fline) != null,
 )
 
