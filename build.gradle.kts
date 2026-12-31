@@ -148,7 +148,7 @@ gradlePlugin {
             description =
                 "A plugin that translates Protelis modules to Kotlin code, then generates the function documentation via Dokka"
             implementationClass = "it.unibo.protelis2kotlin.Protelis2KotlinDocPlugin"
-            tags.set(listOf("protelis", "documentation", "api", "dokka", "javadoc", "aggregate computing"))
+            tags.set(listOf("protelis", "documentation", "api", "dokka", "javadoc", "aggregate-computing"))
         }
     }
 }
