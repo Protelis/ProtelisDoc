@@ -3,15 +3,15 @@
   "extends": [
     "github>DanySK/renovate-config:gradle-plugin"
   ],
-  "includeForks": true,
+  "forkProcessing": "enabled",
   "packageRules": [
     {
       "description": "Trigger a patch update on some dependencies",
-      "matchPackagePatterns": [
-        ".*dokka.*",
-        ".*kotlin.*"
-      ],
-      "semanticCommitScope": "core-deps"
+      "semanticCommitScope": "core-deps",
+      "matchPackageNames": [
+        "/.*dokka.*/",
+        "/.*kotlin.*/"
+      ]
     }
   ]
 }
