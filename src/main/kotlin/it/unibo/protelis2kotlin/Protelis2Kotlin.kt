@@ -93,10 +93,10 @@ private data class ProtelisFunArg(val name: String, val type: String)
  */
 private data class ProtelisFun(
     val name: String,
-    val parameters: List<ProtelisFunArg> = listOf(),
+    val parameters: List<ProtelisFunArg> = emptyList(),
     val returnType: String = "",
     val public: Boolean = false,
-    val genericTypes: Set<String> = setOf(),
+    val genericTypes: Set<String> = emptySet(),
 )
 
 /**
