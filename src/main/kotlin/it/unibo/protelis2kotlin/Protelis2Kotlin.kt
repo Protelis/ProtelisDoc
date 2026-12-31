@@ -140,38 +140,40 @@ private fun parseTypeAndRest(line: String): Pair<String, String> {
 private fun parseDoc(doc: String): ProtelisFunDoc {
     var txt = ""
     val pieces: MutableList<DocPiece> = mutableListOf()
-    doc.lines().map { """\s*\*\s*""".trimMargin().toRegex().replace(it, "").trim() }.forEach { partialtxt ->
-        if (!partialtxt.startsWith("@")) {
-            if (pieces.isEmpty()) {
-                txt += if (txt.isEmpty()) partialtxt else "\n $partialtxt"
+    doc.lines()
+        .map { """\s*\*\s*""".trimMargin().toRegex().replace(it, "").trim() }
+        .forEach { partialText ->
+            if (!partialText.startsWith("@")) {
+                if (pieces.isEmpty()) {
+                    txt += if (txt.isEmpty()) partialText else "\n $partialText"
+                } else {
+                    val last = pieces.last()
+                    pieces.remove(last)
+                    pieces.add(last.extendWith(" $partialText"))
+                }
             } else {
-                val last = pieces.last()
-                pieces.remove(last)
-                pieces.add(last.extendWith(" $partialtxt"))
-            }
-        } else {
-            DocPiece.docParamRegex.matchEntire(partialtxt)?.let { matchRes ->
-                val gs = matchRes.groupValues
-                val (type, desc) = parseTypeAndRest(gs[2])
-                pieces.add(DocParam(gs[1], type, desc))
-                return@forEach
-            }
+                DocPiece.docParamRegex.matchEntire(partialText)?.let { matchRes ->
+                    val gs = matchRes.groupValues
+                    val [type, desc] = parseTypeAndRest(gs[2])
+                    pieces.add(DocParam(gs[1], type, desc))
+                    return@forEach
+                }
 
-            DocPiece.docReturnRegex.matchEntire(partialtxt)?.let { matchRes ->
-                val gs = matchRes.groupValues
-                val (type, desc) = parseTypeAndRest(gs[1])
-                pieces.add(DocReturn(type, desc))
-                return@forEach
-            }
+                DocPiece.docReturnRegex.matchEntire(partialText)?.let { matchRes ->
+                    val gs = matchRes.groupValues
+                    val [type, desc] = parseTypeAndRest(gs[1])
+                    pieces.add(DocReturn(type, desc))
+                    return@forEach
+                }
 
-            DocPiece.docOtherDirectiveRegex.matchEntire(partialtxt)?.let { matchRes ->
-                val directive = matchRes.groupValues[1]
-                val desc = matchRes.groupValues[2]
-                pieces.add(DocDirective(directive, desc))
-                return@forEach
+                DocPiece.docOtherDirectiveRegex.matchEntire(partialText)?.let { matchRes ->
+                    val directive = matchRes.groupValues[1]
+                    val desc = matchRes.groupValues[2]
+                    pieces.add(DocDirective(directive, desc))
+                    return@forEach
+                }
             }
         }
-    }
     if (txt.isNotEmpty()) {
         pieces.add(0, DocText(txt))
     }
