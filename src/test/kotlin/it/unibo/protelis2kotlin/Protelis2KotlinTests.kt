@@ -5,7 +5,6 @@ import io.kotest.matchers.sequences.shouldNotBeEmpty
 import it.unibo.protelis2kotlin.TestUtil.file
 import it.unibo.protelis2kotlin.TestUtil.folder
 import it.unibo.protelis2kotlin.TestUtil.runGradleTask
-import java.io.File
 import java.io.File.separator as SEP
 
 class Protelis2KotlinTests : StringSpec({
