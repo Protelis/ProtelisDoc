@@ -103,7 +103,7 @@ jobs:
           signing-password: ${{ secrets.SIGNING_PASSWORD }}
 
   success:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-slim
     needs:
       - compute-exclusions
       - build
