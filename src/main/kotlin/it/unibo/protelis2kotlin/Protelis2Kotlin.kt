@@ -293,9 +293,9 @@ private fun generateKotlinFun(context: Context, fn: ProtelisFun): String {
 /**
  * Generates a Kotlin item (doc + fun signature) from a Protelis item (doc + fun).
  */
-private fun generateKotlinItem(context: Context, pitem: ProtelisItem): String {
-    val doc = pitem.docs
-    val fn = pitem.function
+private fun generateKotlinItem(context: Context, protelisItem: ProtelisItem): String {
+    val doc = protelisItem.docs
+    val fn = protelisItem.function
     return generateKotlinDoc(doc) + "\n" + generateKotlinFun(context, fn)
 }
 
