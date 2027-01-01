@@ -152,14 +152,14 @@ private fun parseDoc(doc: String): ProtelisFunDoc {
         } else {
             DocPiece.docParamRegex.matchEntire(partialtxt)?.let { matchRes ->
                 val gs = matchRes.groupValues
-                val (type, desc) = parseTypeAndRest(gs[2])
+                val [type, desc] = parseTypeAndRest(gs[2])
                 pieces.add(DocParam(gs[1], type, desc))
                 return@forEach
             }
 
             DocPiece.docReturnRegex.matchEntire(partialtxt)?.let { matchRes ->
                 val gs = matchRes.groupValues
-                val (type, desc) = parseTypeAndRest(gs[1])
+                val [type, desc] = parseTypeAndRest(gs[1])
                 pieces.add(DocReturn(type, desc))
                 return@forEach
             }
