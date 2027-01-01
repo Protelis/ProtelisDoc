@@ -1,3 +1,14 @@
+## [3.1.1](https://github.com/Protelis/ProtelisDoc/compare/3.1.0...3.1.1) (2027-01-01)
+
+### Dependency updates
+
+* **core-deps:** update plugin kotlin-qa to v1.16.0 ([#1251](https://github.com/Protelis/ProtelisDoc/issues/1251)) ([3fa8130](https://github.com/Protelis/ProtelisDoc/commit/3fa8130db11bfdc879e581892ec08c2bf0c7e213))
+
+### Style improvements
+
+* prefer raw strings over escapes ([#1259](https://github.com/Protelis/ProtelisDoc/issues/1259)) ([5204d9f](https://github.com/Protelis/ProtelisDoc/commit/5204d9f0a99036271660dbd49e0d888c5b4ca960))
+* rename `partialtxt` to `partialText` ([#1254](https://github.com/Protelis/ProtelisDoc/issues/1254)) ([6e56b59](https://github.com/Protelis/ProtelisDoc/commit/6e56b5944470f37d120e8f02f64edd20cdb3d397))
+
 ## [3.1.0](https://github.com/Protelis/ProtelisDoc/compare/3.0.155...3.1.0) (2026-12-31)
 
 ### Dependency updates
