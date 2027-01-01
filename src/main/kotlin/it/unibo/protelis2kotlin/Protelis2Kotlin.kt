@@ -278,14 +278,9 @@ private fun sanitizeNameForKotlin(name: String): String = when (name) {
 private fun generateKotlinFun(context: Context, fn: ProtelisFun): String {
     var genTypesStr = fn.genericTypes.joinToString(",")
     if (genTypesStr.isNotEmpty()) genTypesStr = " <$genTypesStr>"
-    return "@Suppress(\"UNUSED_PARAMETER\")\nfun$genTypesStr ${sanitizeNameForKotlin(fn.name)}(" +
-        fn.parameters.joinToString(", ") {
-            "${sanitizeNameForKotlin(it.name)}: ${
-                generateKotlinType(
-                    context,
-                    it.type,
-                )
-            }"
+    return """@Suppress("UNUSED_PARAMETER")${'\n'}fun$genTypesStr ${sanitizeNameForKotlin(fn.name)}(""" +
+        fn.parameters.joinToString(", ") { (val name, val type) ->
+            "${sanitizeNameForKotlin(name)}: ${ generateKotlinType(context, type) }"
         } +
         "): ${generateKotlinType(context, fn.returnType)} = TODO()"
 }
